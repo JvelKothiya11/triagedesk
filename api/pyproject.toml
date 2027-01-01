@@ -4,7 +4,11 @@ version = "0.1.0"
 description = "TriageDesk helpdesk backend API"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "alembic>=1.20,<2.0",
     "fastapi>=0.170,<1.0",
+    "psycopg[binary]>=3.3,<4.0",
+    "pydantic-settings>=2.16,<3.0",
+    "sqlalchemy>=2.0,<3.0",
     "uvicorn>=0.55,<1.0",
 ]
 

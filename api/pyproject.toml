@@ -1,0 +1,22 @@
+[project]
+name = "triagedesk-api"
+version = "0.1.0"
+description = "TriageDesk helpdesk backend API"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.170,<1.0",
+    "uvicorn>=0.55,<1.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.4,<3.0",
+    "pytest>=9.0,<10.0",
+    "ruff>=0.16,<1.0",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]

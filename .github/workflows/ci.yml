@@ -8,12 +8,21 @@ on:
 jobs:
   api:
     runs-on: ubuntu-latest
+    env:
+      POSTGRES_USER: triagedesk
+      POSTGRES_PASSWORD: ci_test_password
+      POSTGRES_DB: triagedesk
+      DATABASE_URL: postgresql+psycopg://triagedesk:ci_test_password@postgres:5432/triagedesk
+      TEST_DATABASE_URL: postgresql+psycopg://triagedesk:ci_test_password@postgres:5432/triagedesk_test
     steps:
       - uses: actions/checkout@v7
       - run: docker compose build api
       - run: docker compose run --rm api ruff check .
       - run: docker compose run --rm api ruff format --check .
+      - run: docker compose run --rm api alembic upgrade head
       - run: docker compose run --rm api pytest
+      - if: always()
+        run: docker compose down -v
 
   secret-scan:
     runs-on: ubuntu-latest

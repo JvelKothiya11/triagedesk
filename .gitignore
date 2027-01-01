@@ -1,0 +1,21 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Frontend / Node
+node_modules/
+dist/
+
+# Testing & OS
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
